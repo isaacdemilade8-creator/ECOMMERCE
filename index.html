@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product List with Cart</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <!-- Products -->
+      <section class="products">
+        <h1>Desserts</h1>
+        <div class="product-list"></div>
+      </section>
+
+      <!-- Cart -->
+      <aside class="cart">
+        <h2>Your Cart (<span class="cart-count">0</span>)</h2>
+        <div class="empty-cart">
+          <img src="assets/images/illustration-empty-cart.svg" alt="Empty Cart" />
+          <p>Your added items will appear here</p>
+        </div>
+        <ul class="cart-items hidden"></ul>
+        <div class="cart-footer hidden">
+          <p class="cart-total">Order Total: <span>$0.00</span></p>
+          <button class="checkout-btn">Place Order</button>
+          <button class="clear-cart">Clear Cart</button>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal hidden">
+      <div class="modal-content">
+        <img src="assets/images/icon-order-confirmed.svg" alt="Order confirmed" class="confirm-icon" />
+        <h2>Order Confirmed</h2>
+        <p class="confirm-text">We hope you enjoy your desserts!</p>
+
+        <div class="order-summary">
+          <ul class="summary-items"></ul>
+          <p class="summary-total">Order Total: <span>$0.00</span></p>
+        </div>
+
+        <button class="new-order">Start New Order</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
