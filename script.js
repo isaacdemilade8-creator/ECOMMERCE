@@ -22,8 +22,10 @@ const summaryTotal = document.querySelector(".summary-total span");
 const newOrderBtn = document.querySelector(".new-order");
 const clearCartBtn = document.querySelector(".clear-cart");
 const checkoutBtn = document.querySelector(".checkout-btn");
+const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+const userCartKey = currentUser ? `cart_${currentUser.email}` : "cart_guest";
+let cart = JSON.parse(localStorage.getItem(userCartKey)) || [];
 
-let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
 function renderProducts() {
   productList.innerHTML = "";
@@ -32,19 +34,20 @@ function renderProducts() {
     card.classList.add("product-card");
 
     card.innerHTML = `
-      <div class="image-wrapper">
-        <img src="${product.image}" alt="${product.name}">
-        <button class="add-btn" data-index="${i}">
-          <img src="assets/images/icon-add-to-cart.svg" alt="cart icon">
-          Add to Cart
-        </button>
-      </div>
-      <div class="product-info">
-        <p>${product.category}</p>
-        <h3>${product.name}</h3>
-        <p class="price">$${product.price.toFixed(2)}</p>
-      </div>
-    `;
+  <div class="image-wrapper">
+    <img src="${product.image}" alt="${product.name}">
+    <button class="add-btn" data-index="${i}">
+      <img src="assets/images/icon-add-to-cart.svg" alt="cart icon">
+      Add to Cart
+    </button>
+  </div>
+  <div class="product-info">
+    <p>${product.category}</p>
+    <h3>${product.name}</h3>
+    <p class="price">$${product.price.toFixed(2)}</p>
+  </div>
+`;
+
 
     productList.appendChild(card);
   });
@@ -56,13 +59,17 @@ updateCart();
 function updateCart() {
   cartItemsContainer.innerHTML = "";
   let total = 0;
+
   cart.forEach(item => {
     total += item.price * item.quantity;
     const li = document.createElement("li");
     li.classList.add("cart-item");
-        li.innerHTML = `
-      <p>${item.name} x${item.quantity}</p>
-      <p>$${(item.price * item.quantity).toFixed(2)}</p>
+    li.innerHTML = `
+      <div class="cart-item-left">
+        <p>${item.name} x${item.quantity}</p>
+        <p>$${(item.price * item.quantity).toFixed(2)}</p>
+      </div>
+      <button class="remove-item" data-name="${item.name}" aria-label="Remove item">&times;</button>
     `;
     cartItemsContainer.appendChild(li);
   });
@@ -81,8 +88,9 @@ function updateCart() {
   }
 
   updateCardButtons();
-  localStorage.setItem("cart", JSON.stringify(cart));
+  localStorage.setItem(userCartKey, JSON.stringify(cart));
 }
+
 
 function updateCardButtons() {
   document.querySelectorAll(".product-card").forEach((card, i) => {
@@ -138,6 +146,15 @@ productList.addEventListener("click", e => {
     updateCart();
   }
 });
+
+cartItemsContainer.addEventListener("click", e => {
+  if (e.target.classList.contains("remove-item")) {
+    const name = e.target.dataset.name;
+    cart = cart.filter(i => i.name !== name);
+    updateCart();
+  }
+});
+
 
 clearCartBtn.addEventListener("click", () => {
   cart = [];
